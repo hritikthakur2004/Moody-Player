@@ -1,0 +1,32 @@
+
+.user{
+    width: 56rem;
+    border-radius: 1.5rem;
+    object-fit: cover;
+    aspect-ratio: 16/9;
+}
+
+.mood-detect button{
+    padding: 4px 6px;
+    margin-top: 20px;
+}
+.main{
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    border-radius: 1rem;
+    margin-top: 1rem;
+    background-color: rgb(31, 33, 32);
+    width:40rem;
+    padding: 2rem 2rem;
+    margin-left:28rem;
+}
+.video{
+    width:100%;
+    display: flex ;
+    align-items: center;
+    justify-content: center;
+}
+.title{
+    margin-bottom: 1rem;
+}
