@@ -2,7 +2,7 @@ const express = require('express')
 const multer =  require('multer')
 const uploadFile = require('../service/song.service')
 const songModel = require('../models/song.model')
-const song = require('../models/song.model')
+
 
 const router = express.Router()
 
@@ -42,16 +42,41 @@ router.post('/song', upload.single("audio"), async (req, res) => {
     });
   }
 });
-router.get('/song',async(req,res)=>{
-  const {mood} = req.query;
-  const songs = await songModel.find({
-    mood:mood
-  })
-  res.status(201).json({
-    message:"Songs fetched Successfully",
-    songs
-  })
-})
+
+router.get("/all-songs", async (req, res) => {
+  const all = await songModel.find();
+  res.json(all);
+});
+
+router.get("/songs", async (req, res) => {
+  try {
+    const mood = req.query.mood?.toLowerCase(); // handle case sensitivity
+    console.log("Mood received:", mood);
+
+    // Fetch songs with that mood
+    const songs = await songModel.find({ mood });
+
+    if (songs.length === 0) {
+      console.log("No songs found for mood:", mood);
+      return res.status(200).json({
+        message: `No songs found for mood: ${mood}`,
+        songs: []
+      });
+    }
+
+    res.status(200).json({
+      message: "Songs fetched Successfully",
+      songs
+    });
+  } catch (error) {
+    console.error("Error fetching songs:", error);
+    res.status(500).json({
+      message: "Error fetching songs",
+      error: error.message
+    });
+  }
+});
+
 
 
 
